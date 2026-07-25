@@ -6,6 +6,111 @@
     <title>Document</title>
 </head>
 <body>
-    
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Veb-Saytim</title>
+    <!-- Bootstrap 5 CSS linki -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar (Navigatsiya paneli) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Mening Saytim</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#asosiy">Bosh sahifa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#haqimda">Haqimda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#boglanish">Bog'lanish</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Asosiy Banner (Hero Section) -->
+    <section id="asosiy" class="py-5 text-center bg-white shadow-sm mb-4">
+        <div class="container my-4">
+            <h1 class="display-4 fw-bold text-primary">Xush kelibsiz!</h1>
+            <p class="lead text-muted">Men dasturchiman va chiroyli veb-saytlar yarataman.</p>
+            <a href="#boglanish" class="btn btn-primary btn-lg mt-3">Men bilan bog'lanish</a>
+        </div>
+    </section>
+
+    <!-- Haqimda bo'limi (Cards/Kartochkalar) -->
+    <section id="haqimda" class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Xizmatlarim</h2>
+        <div class="row g-4">
+            <!-- 1-Karta -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <div class="card-body">
+                        <h3 class="fs-4 text-primary mb-3">💻 Veb Dasturlash</h3>
+                        <p class="card-text text-muted">Zamonaviy va qulay veb-saytlar tuzish va ularni sozlash.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 2-Karta -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <div class="card-body">
+                        <h3 class="fs-4 text-primary mb-3">📱 Adaptiv Dizayn</h3>
+                        <p class="card-text text-muted">Saytlar barcha qurilmalarda (telefon, planshet, kompyuter) mukammal ko'rinadi.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 3-Karta -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <div class="card-body">
+                        <h3 class="fs-4 text-primary mb-3">🚀 Tezkorlik</h3>
+                        <p class="card-text text-muted">Toza kod va tez ishlaydigan veb-sahifalar yaratish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bog'lanish Formasi (Bootstrap Forms) -->
+    <section id="boglanish" class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm border-0">
+                    <h3 class="text-center fw-bold mb-3">Xabar Yuborish</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ismingiz</label>
+                            <input type="text" class="form-control" id="name" placeholder="Ismingizni kiriting">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email manzilingiz</label>
+                            <input type="email" class="form-control" id="email" placeholder="nomi@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Xabaringiz</label>
+                            <textarea class="form-control" id="message" rows="3" placeholder="Xabarni yozing..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Pastki qism) -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">&copy; 2026 Mening Veb-Saytim. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript skripti -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>  
 </body>
 </html>
