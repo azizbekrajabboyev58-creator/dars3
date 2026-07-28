@@ -1,116 +1,552 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-<!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mening Veb-Saytim</title>
-    <!-- Bootstrap 5 CSS linki -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBAN STYLE | Zamonaviy Kiyimlar Do'koni</title>
+  
+  <!-- FontAwesome Piktogrammalari -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* 1. ASOSIY O'ZGARUVCHILAR VA RESET */
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-color: #f43f5e; /* Premium qizil/pushti urg'u */
+      --accent-hover: #e11d48;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --glass-bg: rgba(15, 23, 42, 0.9);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* 2. HEADER VA NAVIGATSIYA */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--text-color);
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .nav-icons a {
+      color: var(--text-color);
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-icons a:hover {
+      color: var(--accent-color);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--accent-color);
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    /* 3. HERO BANNER */
+    .hero {
+      height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), 
+                  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200') center/cover no-repeat;
+      margin-top: 60px;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-content span {
+      color: var(--accent-color);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin: 1rem 0;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--accent-color);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(244, 63, 94, 0.3);
+    }
+
+    /* 4. KATEGORIYALAR */
+    section {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .category-card {
+      position: relative;
+      height: 250px;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .category-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .category-overlay h3 {
+      font-size: 1.5rem;
+    }
+
+    /* 5. MAHSULOTLAR GRIDI */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-color);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .product-img {
+      height: 320px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent-color);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .product-details {
+      padding: 1.5rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .current-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    .old-price {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-size: 0.95rem;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .add-to-cart:hover {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    /* 6. FOOTER */
+    footer {
+      background: #090d16;
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 8% 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--text-color);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--accent-color);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.3rem; }
+      section { padding: 3rem 5%; }
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
 
-    <!-- Navbar (Navigatsiya paneli) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#">Mening Saytim</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#asosiy">Bosh sahifa</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#haqimda">Haqimda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#boglanish">Bog'lanish</a></li>
-                </ul>
-            </div>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="navbar">
+      <div class="logo">URBAN<span>.STYLE</span></div>
+      
+      <ul class="nav-links">
+        <li><a href="#home">Bosh sahifa</a></li>
+        <li><a href="#categories">Kategoriyalar</a></li>
+        <li><a href="#products">Kiyimlar</a></li>
+        <li><a href="#about">Biz haqimizda</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="#"><i class="fa-regular fa-heart"></i></a>
+        <a href="#">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <span>Yangi Kolleksiya 2026</span>
+      <h1>O'z Uslubingizni Yating va Ajralib Turing</h1>
+      <p>Eng so'nggi urfdagi erkaklar va ayollar kiyimlari. Yuqori sifat va hamyonbop narxlar!</p>
+      <a href="#products" class="btn">Hozir Xarid Qilish</a>
+    </div>
+  </section>
+
+  <!-- Kategoriyalar -->
+  <section id="categories">
+    <div class="section-title">
+      <h2>Kategoriyalar</h2>
+      <p>O'zingizga kerakli bo'limni tanlang</p>
+    </div>
+
+    <div class="categories-grid">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=600" alt="Erkaklar kiyimi">
+        <div class="category-overlay">
+          <h3>Erkaklar Kiyimi</h3>
         </div>
-    </nav>
+      </div>
 
-    <!-- Asosiy Banner (Hero Section) -->
-    <section id="boglanish" class="py-5 text-center bg-white shadow-sm mb-4">
-        <div class="container my-4">
-            <h1 class="display-4 fw-bold text-primary">Xush kelibsiz!</h1>
-            <p class="lead text-muted">Men dasturchiman va chiroyli veb-saytlar yarataman.</p>
-            <a href="#boglanish" class="btn btn-primary btn-lg mt-3">Men bilan bog'lanish</a>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600" alt="Ayollar kiyimi">
+        <div class="category-overlay">
+          <h3>Ayollar Kiyimi</h3>
         </div>
-    </section>
+      </div>
 
-    <!-- Haqimda bo'limi (Cards/Kartochkalar) -->
-    <section id="haqimda" class="container my-5">
-        <h2 class="text-center fw-bold mb-4">Xizmatlarim</h2>
-        <div class="row g-4">
-            <!-- 1-Karta -->
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm text-center p-3">
-                    <div class="card-body">
-                        <h3 class="fs-4 text-primary mb-3">💻 Veb Dasturlash</h3>
-                        <p class="card-text text-muted">Zamonaviy va qulay veb-saytlar tuzish va ularni sozlash.</p>
-                    </div>
-                </div>
-            </div>
-            <!-- 2-Karta -->
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm text-center p-3">
-                    <div class="card-body">
-                        <h3 class="fs-4 text-primary mb-3">📱 Adaptiv Dizayn</h3>
-                        <p class="card-text text-muted">Saytlar barcha qurilmalarda (telefon, planshet, kompyuter) mukammal ko'rinadi.</p>
-                    </div>
-                </div>
-            </div>
-            <!-- 3-Karta -->
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm text-center p-3">
-                    <div class="card-body">
-                        <h3 class="fs-4 text-primary mb-3">🚀 Tezkorlik</h3>
-                        <p class="card-text text-muted">Toza kod va tez ishlaydigan veb-sahifalar yaratish.</p>
-                    </div>
-                </div>
-            </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600" alt="Oyoq kiyimlar">
+        <div class="category-overlay">
+          <h3>Oyoq Kiyimlar</h3>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Bog'lanish Formasi (Bootstrap Forms) -->
-    <section id="boglanish" class="container my-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card p-4 shadow-sm border-0">
-                    <h3 class="text-center fw-bold mb-3">Xabar Yuborish</h3>
-                    <form>
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Ismingiz</label>
-                            <input type="text" class="form-control" id="name" placeholder="Ismingizni kiriting">
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email manzilingiz</label>
-                            <input type="email" class="form-control" id="email" placeholder="nomi@example.com">
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Xabaringiz</label>
-                            <textarea class="form-control" id="message" rows="3" placeholder="Xabarni yozing..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Yuborish</button>
-                    </form>
-                </div>
-            </div>
+  <!-- Mahsulotlar Katalogi -->
+  <section id="products">
+    <div class="section-title">
+      <h2>Ommabop Mahsulotlar</h2>
+      <p>Eng ko'p sotilayotgan zamonaviy kiyimlar</p>
+    </div>
+
+    <div class="products-grid">
+      
+      <!-- Mahsulot 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="tag">Yangi</span>
+          <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600" alt="Oq T-Shirt">
         </div>
-    </section>
+        <div class="product-details">
+          <h3 class="product-title">Urban Minimalist Oq T-Shirt</h3>
+          <div class="product-price">
+            <span class="current-price">180,000 UZS</span>
+            <span class="old-price">220,000 UZS</span>
+          </div>
+          <button class="add-to-cart">
+            <i class="fa-solid fa-cart-shopping"></i> Savatchaga Olish
+          </button>
+        </div>
+      </div>
 
-    <!-- Footer (Pastki qism) -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p class="mb-0">&copy; 2026 Mening Veb-Saytim. Barcha huquqlar himoyalangan.</p>
-    </footer>
+      <!-- Mahsulot 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="tag">-20% Chegirma</span>
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600" alt="Kunga Ko'ylak">
+        </div>
+        <div class="product-details">
+          <h3 class="product-title">Klassik Charim Kurtka</h3>
+          <div class="product-price">
+            <span class="current-price">650,000 UZS</span>
+            <span class="old-price">800,000 UZS</span>
+          </div>
+          <button class="add-to-cart">
+            <i class="fa-solid fa-cart-shopping"></i> Savatchaga Olish
+          </button>
+        </div>
+      </div>
 
-    <!-- Bootstrap JavaScript skripti -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>  
+      <!-- Mahsulot 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600" alt="Krossovka">
+        </div>
+        <div class="product-details">
+          <h3 class="product-title">Nike Sport Krossovka</h3>
+          <div class="product-price">
+            <span class="current-price">520,000 UZS</span>
+          </div>
+          <button class="add-to-cart">
+            <i class="fa-solid fa-cart-shopping"></i> Savatchaga Olish
+          </button>
+        </div>
+      </div>
+
+      <!-- Mahsulot 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="tag">Top Sale</span>
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=600" alt="Ayollar Ko'ylagi">
+        </div>
+        <div class="product-details">
+          <h3 class="product-title">Zamonaviy Kuzgi Svetor</h3>
+          <div class="product-price">
+            <span class="current-price">290,000 UZS</span>
+          </div>
+          <button class="add-to-cart">
+            <i class="fa-solid fa-cart-shopping"></i> Savatchaga Olish
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>URBAN STYLE</h4>
+        <p style="color: var(--text-muted);">Siz uchun eng sifatli va urfdagi kiyimlarni taqdim etamiz.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Xaridorlarga</h4>
+        <ul>
+          <li><a href="#">Yetkazib berish</a></li>
+          <li><a href="#">To'lov usullari</a></li>
+          <li><a href="#">Qaytarish shartlari</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bog'lanish</h4>
+        <ul>
+          <li><a href="#">Tel: +998 90 123 45 67</a></li>
+          <li><a href="#">Telegram: @urbanstyle</a></li>
+          <li><a href="#">Manzil: Toshkent sh.</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 URBAN STYLE. Barcha huquqlar saqlangan.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
